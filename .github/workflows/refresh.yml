@@ -1,0 +1,51 @@
+name: Refresh dashboard data
+
+on:
+  schedule:
+    # Mon–Fri at 17:23 UTC = 14:23 Brasília, after the BCB publishes the day's PTAX (~13:00 BRT)
+    - cron: "23 17 * * 1-5"
+  workflow_dispatch:        # adds a "Run workflow" button for manual refreshes
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch, validate, write insights
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/refresh.py
+
+      - name: Save the new data to the repository
+        run: |
+          git config user.name  "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "Nothing changed"
+          git push
+
+      - name: Publish the dashboard (GitHub Pages)
+        uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

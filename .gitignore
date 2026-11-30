@@ -1,0 +1,3 @@
+tests/_offline_output/
+__pycache__/
+*.pyc

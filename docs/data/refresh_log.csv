@@ -1,0 +1,2 @@
+run_at_utc,result,raw_series_ok,raw_series_total,validation_pass,validation_warn,validation_fail,insight_panels_fresh,run_url
+2026-11-30T18:01:59+00:00,success,27,27,86,0,0,skipped,

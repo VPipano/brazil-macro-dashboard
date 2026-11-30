@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazil macro monitor</title>
+<style>
+.viz-root{color-scheme:light;--bg:#f7f7f5;--surface:#ffffff;--text:#191919;--text2:#666666;--muted:#8a8a8a;--border:#e4e4e0;
+  --br:#008a17;--us:#257de0;--c3:#f47230;--c4:#6a4ce2;--band:rgba(120,120,120,.16);--grid:#ececec;
+  --warn-bg:#fff4d6;--warn-text:#7a5300;--fail-bg:#fde8e8;--fail-text:#a32d2d;--ok-bg:#e6f4ea;--ok-text:#1e6b32}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--bg:#121212;--surface:#191919;--text:#efefef;--text2:#a8a8a8;
+  --muted:#8a8a8a;--border:#2e2e2e;--br:#0aac23;--us:#338ced;--c3:#e76624;--c4:#9887ef;--band:rgba(200,200,200,.14);--grid:#262626;
+  --warn-bg:#3a2e10;--warn-text:#f0c96a;--fail-bg:#3d1c1c;--fail-text:#f39b9b;--ok-bg:#16301d;--ok-text:#8fd6a2}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5}
+.viz-root{background:var(--bg);color:var(--text);min-height:100vh;padding:20px 24px 60px}
+h1{font-size:22px;font-weight:500;margin:0}
+h2{font-size:17px;font-weight:500;margin:0 0 2px}
+h3{font-size:13px;font-weight:500;margin:14px 0 4px}
+a{color:var(--us)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.sub{color:var(--text2);margin:2px 0 0}
+.controls{display:flex;gap:8px;align-items:center}
+select{font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
+.status{display:flex;flex-wrap:wrap;gap:8px 20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.status b{font-weight:500}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px}
+.pill.ok{background:var(--ok-bg);color:var(--ok-text)}.pill.warn{background:var(--warn-bg);color:var(--warn-text)}.pill.fail{background:var(--fail-bg);color:var(--fail-text)}
+details.checks{width:100%}
+details.checks table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+details.checks td{border-top:1px solid var(--border);padding:4px 6px;vertical-align:top}
+.colhead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;color:var(--muted);font-size:12px;padding:0 4px 6px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.q{color:var(--text2);margin:0 0 6px}
+.chartbox{position:relative;height:240px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--text2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.meta{width:100%;border-collapse:collapse;font-size:11.5px;color:var(--text2);margin-top:6px}
+.meta td,.meta th{border-top:1px solid var(--border);padding:3px 4px;text-align:left;vertical-align:top;font-weight:400}
+.meta th{color:var(--muted)}
+.note{font-size:12px;color:var(--text2);margin:8px 0 0}
+.proxy{background:var(--warn-bg);color:var(--warn-text);border-radius:8px;padding:6px 10px;font-size:12px;margin:6px 0}
+.ins p{margin:0 0 8px}
+.take{font-weight:500}
+.news{list-style:none;padding:0;margin:0}
+.news li{border-top:1px solid var(--border);padding:8px 0}
+.news li:first-child{border-top:0;padding-top:0}
+.news .src{font-size:12px;color:var(--muted)}
+.foot{font-size:11.5px;color:var(--muted);margin-top:10px;border-top:1px solid var(--border);padding-top:6px}
+.stale{color:var(--warn-text)}
+@media (max-width:1000px){.row,.colhead{grid-template-columns:1fr}.colhead{display:none}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="top">
+    <div>
+      <h1>Brazil macro monitor</h1>
+      <p class="sub">Brazil vs benchmark: <b id="bench">United States</b>. Official sources only, refreshed automatically.</p>
+    </div>
+    <div class="controls">
+      <label for="period">Period</label>
+      <select id="period"><option value="1">Last 1Y</option><option value="5" selected>Last 5Y</option><option value="custom">Customized</option></select>
+      <select id="startYear" hidden aria-label="Start year"></select>
+    </div>
+  </div>
+
+  <div class="status" id="status">Loading…</div>
+
+    <div id="panels"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const css = v => getComputedStyle($('.viz-root')).getPropertyValue(v).trim();
+const fmt = (v, d=2) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : null;
+const fmtTime = iso => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  const brt = d.toLocaleString('en-GB', {timeZone: 'America/Sao_Paulo', dateStyle: 'medium', timeStyle: 'short'});
+  const loc = d.toLocaleString('en-US', {year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'});
+  return `${brt} Brasília (${loc})`;
+};
+let DATA, VAL, INS, charts = [];
+
+async function getJSON(url) { const r = await fetch(url + '?v=' + Date.now()); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+
+function windowStart() {
+  const p = $('#period').value, now = new Date();
+  if (p === 'custom') return new Date(+$('#startYear').value, 0, 1);
+  return new Date(now.getFullYear() - +p, now.getMonth(), now.getDate());
+}
+
+function renderStatus() {
+  const s = $('#status'); s.textContent = '';
+  const add = (label, html) => { const d = el('div'); d.append(el('span', null, label + ' ')); d.append(html); s.append(d); };
+  add('Last successful refresh:', el('b', null, fmtTime(DATA.generated_at)));
+  const failed = Object.entries(DATA.fetch_status).filter(([k, v]) => !v.ok).map(([k]) => k);
+  add('Sources this run:', el('span', 'pill ' + (failed.length ? 'warn' : 'ok'),
+      failed.length ? `${failed.length} failed, showing last good copy: ${failed.join(', ')}` : 'all fetched'));
+  if (VAL) {
+    const sm = VAL.summary;
+    add('Data checks:', el('span', 'pill ' + (sm.fail ? 'fail' : sm.warn ? 'warn' : 'ok'), `${sm.pass} passed · ${sm.warn} warnings · ${sm.fail} failed`));
+    const det = el('details', 'checks'); det.append(el('summary', null, 'Show validation details'));
+    const t = el('table');
+    VAL.checks.forEach(c => { const tr = el('tr'); tr.append(el('td', null, 'L' + c.layer)); const td = el('td'); td.append(el('span', 'pill ' + (c.status === 'pass' ? 'ok' : c.status), c.status)); tr.append(td, el('td', null, c.name), el('td', null, c.detail)); t.append(tr); });
+    det.append(t);
+    const links = el('p', 'note'); links.innerHTML = 'Files: <a href="data/refresh_log.csv">refresh log</a> · <a href="data/manual_check.csv">manual check sheet</a> · <a href="data/validation.json">validation.json</a> · <a href="data/data.json">data.json</a>';
+    det.append(links); s.append(det);
+  }
+}
+
+function seriesStyle(slot, style) {
+  const color = slot === 'band' ? css('--band') : css('--' + slot);
+  const base = {borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0};
+  if (style === 'dash') base.borderDash = [6, 4];
+  if (style === 'step') { base.stepped = 'middle'; base.borderDash = [2, 3]; }
+  if (style === 'bar') { base.type = 'bar'; base.borderWidth = 0; base.borderRadius = 2; base.barPercentage = .8; base.categoryPercentage = .9; }
+  return base;
+}
+
+function buildChart(box, spec, start) {
+  const minStart = spec.min_years ? new Date(new Date().getFullYear() - spec.min_years, 0, 1) : start;
+  const from = minStart < start ? minStart : start;
+  const fromIso = from.toISOString().slice(0, 10);
+  const datasets = [];
+  const legend = el('div', 'legend');
+  spec.series.forEach(([sid, slot, style]) => {
+    const s = DATA.series[sid]; if (!s) return;
+    let pts = s.points.filter(p => p[0] >= fromIso);
+    if (spec.rebase && pts.length) { const b = pts[0][1]; pts = pts.map(p => [p[0], p[1] / b * 100]); }
+    const ds = Object.assign({label: s.label, data: pts.map(p => ({x: p[0], y: p[1]})), type: 'line'}, seriesStyle(slot, style));
+    if (slot === 'band') {
+      ds.label = sid === 'target_hi' ? 'Inflation target band (CMN)' : '_band_lo';
+      ds.borderWidth = 0; if (sid === 'target_hi') ds.fill = '+1'; ds.stepped = true;
+    }
+    datasets.push(ds);
+    if (ds.label !== '_band_lo') {
+      const item = el('span'); const sw = el('i'); sw.style.background = slot === 'band' ? css('--band') : ds.borderColor;
+      if (style === 'dash' || style === 'step') sw.style.background = `repeating-linear-gradient(90deg, ${ds.borderColor} 0 5px, transparent 5px 8px)`;
+      if (slot === 'band') sw.style.height = '10px';
+      item.append(sw, document.createTextNode(ds.label + (s.stale ? ' (stale)' : ''))); legend.append(item);
+    }
+  });
+  box.append(legend);
+  const wrap = el('div', 'chartbox'); const cv = el('canvas'); wrap.append(cv); box.append(wrap);
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', spec.title);
+  const grid = css('--grid'), txt = css('--text2');
+  charts.push(new Chart(cv, {
+    type: 'line', data: {datasets},
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false, parsing: true, normalized: true,
+      interaction: {mode: 'nearest', axis: 'x', intersect: false},
+      plugins: {legend: {display: false}, tooltip: {filter: i => i.dataset.label !== '_band_lo',
+        callbacks: {label: c => `${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
+      scales: {
+        x: {type: 'time', min: fromIso, time: {tooltipFormat: 'dd MMM yyyy'}, grid: {display: false}, ticks: {color: txt, maxTicksLimit: 8}},
+        y: {grid: {color: c => spec.zero && c.tick && c.tick.value === 0 ? txt : grid}, ticks: {color: txt},
+            title: {display: true, text: spec.unit, color: txt}}
+      }
+    }
+  }));
+}
+
+function metaTable(panel) {
+  const t = el('table', 'meta');
+  const h = el('tr'); ['Series', 'Units', 'Frequency', 'Source', 'Latest obs.'].forEach(x => h.append(el('th', null, x))); t.append(h);
+  const seen = new Set();
+  panel.charts.forEach(ch => ch.series.forEach(([sid]) => {
+    const s = DATA.series[sid]; if (!s || seen.has(sid) || sid === 'target_lo') return; seen.add(sid);
+    const tr = el('tr');
+    tr.append(el('td', null, s.label), el('td', null, s.unit), el('td', null, s.freq), el('td', null, s.source));
+    const td = el('td', s.stale ? 'stale' : null, (s.latest_date || '—') + (s.stale ? ' (stale)' : '')); tr.append(td);
+    t.append(tr);
+  }));
+  return t;
+}
+
+function csvLink(panel) {
+  const a = el('a', null, 'Download this panel’s data (CSV)'); a.href = '#';
+  a.onclick = e => {
+    e.preventDefault();
+    const rows = [['series', 'label', 'unit', 'date', 'value']];
+    panel.charts.forEach(ch => ch.series.forEach(([sid]) => { const s = DATA.series[sid]; if (s) s.points.forEach(p => rows.push([sid, s.label, s.unit, p[0], p[1]])); }));
+    const blob = new Blob([rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n')], {type: 'text/csv'});
+    const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = panel.id + '.csv'; l.click(); URL.revokeObjectURL(u);
+  };
+  return a;
+}
+
+function insightCols(panel) {
+  const p = INS && INS.panels ? INS.panels[panel.id] : null;
+  const c2 = el('div', 'card ins'), c3 = el('div', 'card ins');
+  c2.append(el('h3', null, 'What this shows')); c3.append(el('h3', null, 'In the news'));
+  if (!p || (p.error && !p.explanation)) {
+    const m = p && p.error ? p.error : 'Insights have not been generated yet.';
+    c2.append(el('p', 'note', m)); c3.append(el('p', 'note', 'Add the ANTHROPIC_API_KEY secret to enable this column.'));
+    return [c2, c3];
+  }
+  if (p.takeaway) c2.append(el('p', 'take', p.takeaway));
+  c2.append(el('p', null, p.explanation || ''));
+  const stamp = `Written by Claude (${INS.model}) on ${fmtTime(p.generated_at)}` + (p.stale ? ' — not updated in the latest run' : '');
+  c2.append(el('div', 'foot' + (p.stale ? ' stale' : ''), stamp));
+  const ul = el('ul', 'news');
+  (p.news || []).forEach(n => {
+    const li = el('li'); const u = safeUrl(n.url);
+    const title = u ? el('a', null, n.title) : el('span', null, n.title); if (u) { title.href = u; title.target = '_blank'; title.rel = 'noopener'; }
+    li.append(title, el('div', 'src', `${n.outlet || ''} · ${n.date || ''}`), el('div', null, n.summary || '')); ul.append(li);
+  });
+  if (!(p.news || []).length) ul.append(el('li', 'note', 'No qualifying coverage found in the latest search.'));
+  c3.append(ul);
+  c3.append(el('div', 'foot' + (p.stale ? ' stale' : ''), `Found by Claude web search on ${fmtTime(p.generated_at)}. Searches: ${(p.queries || []).join('; ') || '—'}`));
+  return [c2, c3];
+}
+
+function render() {
+  charts.forEach(c => c.destroy()); charts = [];
+  const root = $('#panels'); root.textContent = '';
+  const start = windowStart();
+  DATA.panels.forEach(panel => {
+    const row = el('div', 'row'); const c1 = el('div', 'card');
+    c1.append(el('h2', null, panel.title), el('p', 'q', panel.question));
+    panel.charts.forEach(ch => {
+      c1.append(el('h3', null, ch.title));
+      if (ch.proxy) c1.append(el('div', 'proxy', 'Not GDP. The IBC-Br is the central bank’s monthly activity index, built from sector indicators. It is used to anticipate GDP between IBGE’s quarterly releases and often differs from it.'));
+      buildChart(c1, ch, start);
+    });
+    c1.append(metaTable(panel));
+    if (panel.quote) c1.append(el('p', 'note', 'Quotation convention: ' + panel.quote));
+    c1.append(el('p', 'note', 'Transformations: ' + panel.transform));
+    const dl = el('p', 'note'); dl.append(csvLink(panel)); c1.append(dl);
+    row.append(c1, ...insightCols(panel)); root.append(row);
+  });
+}
+
+(async () => {
+  try {
+    DATA = await getJSON('data/data.json');
+    try { VAL = await getJSON('data/validation.json'); } catch (e) {}
+    try { INS = await getJSON('data/insights.json'); } catch (e) {}
+    $('#bench').textContent = DATA.benchmark_country;
+    const ys = $('#startYear');
+    for (let y = new Date().getFullYear() - 1; y >= DATA.start_year; y--) { const o = el('option', null, y); o.value = y; ys.append(o); }
+    ys.value = 2015;
+    $('#period').onchange = () => { ys.hidden = $('#period').value !== 'custom'; render(); };
+    ys.onchange = render;
+    renderStatus(); render();
+  } catch (e) {
+    $('#status').textContent = 'Could not load data: ' + e.message + '. Has the first refresh run yet?';
+  }
+})();
+</script>
+</body>
+</html>

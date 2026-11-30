@@ -1,0 +1,613 @@
+{
+ "validated_at": "2026-11-30T18:02:16+00:00",
+ "data_generated_at": "2026-11-30T18:02:14+00:00",
+ "summary": {
+  "pass": 86,
+  "warn": 0,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "layer": 1,
+   "name": "ptax_d: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "ptax_d"
+  },
+  {
+   "layer": 1,
+   "name": "ptax_d: values in plausible range [0.5, 15]",
+   "status": "pass",
+   "detail": "min 1.534, max 6.209",
+   "series": "ptax_d"
+  },
+  {
+   "layer": 1,
+   "name": "ptax_d: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-11-30 (0 days old; allowed 7)",
+   "series": "ptax_d"
+  },
+  {
+   "layer": 1,
+   "name": "ptax_m: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "ptax_m"
+  },
+  {
+   "layer": 1,
+   "name": "ptax_m: values in plausible range [0.5, 15]",
+   "status": "pass",
+   "detail": "min 1.564, max 6.097",
+   "series": "ptax_m"
+  },
+  {
+   "layer": 1,
+   "name": "ptax_m: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 70)",
+   "series": "ptax_m"
+  },
+  {
+   "layer": 1,
+   "name": "rer_bcb_usd: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "rer_bcb_usd"
+  },
+  {
+   "layer": 1,
+   "name": "rer_bcb_usd: values in plausible range [20, 300]",
+   "status": "pass",
+   "detail": "min 61.56, max 206.1",
+   "series": "rer_bcb_usd"
+  },
+  {
+   "layer": 1,
+   "name": "rer_bcb_usd: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-08-01 (121 days old; allowed 200)",
+   "series": "rer_bcb_usd"
+  },
+  {
+   "layer": 1,
+   "name": "reer_bcb: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "reer_bcb"
+  },
+  {
+   "layer": 1,
+   "name": "reer_bcb: values in plausible range [20, 300]",
+   "status": "pass",
+   "detail": "min 71.76, max 171",
+   "series": "reer_bcb"
+  },
+  {
+   "layer": 1,
+   "name": "reer_bcb: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-08-01 (121 days old; allowed 200)",
+   "series": "reer_bcb"
+  },
+  {
+   "layer": 1,
+   "name": "ipca_m: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "ipca_m"
+  },
+  {
+   "layer": 1,
+   "name": "ipca_m: values in plausible range [-3, 5]",
+   "status": "pass",
+   "detail": "min -0.68, max 3.02",
+   "series": "ipca_m"
+  },
+  {
+   "layer": 1,
+   "name": "ipca_m: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 70)",
+   "series": "ipca_m"
+  },
+  {
+   "layer": 1,
+   "name": "ipca_12m: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "ipca_12m"
+  },
+  {
+   "layer": 1,
+   "name": "ipca_12m: values in plausible range [-5, 30]",
+   "status": "pass",
+   "detail": "min 1.88, max 17.24",
+   "series": "ipca_12m"
+  },
+  {
+   "layer": 1,
+   "name": "ipca_12m: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 70)",
+   "series": "ipca_12m"
+  },
+  {
+   "layer": 1,
+   "name": "us_cpi: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "us_cpi"
+  },
+  {
+   "layer": 1,
+   "name": "us_cpi: values in plausible range [100, 500]",
+   "status": "pass",
+   "detail": "min 169.3, max 337.5",
+   "series": "us_cpi"
+  },
+  {
+   "layer": 1,
+   "name": "us_cpi: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 75)",
+   "series": "us_cpi"
+  },
+  {
+   "layer": 1,
+   "name": "focus_ipca12m: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "focus_ipca12m"
+  },
+  {
+   "layer": 1,
+   "name": "focus_ipca12m: values in plausible range [0, 20]",
+   "status": "pass",
+   "detail": "min 2.84, max 12.35",
+   "series": "focus_ipca12m"
+  },
+  {
+   "layer": 1,
+   "name": "focus_ipca12m: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-11-27 (3 days old; allowed 10)",
+   "series": "focus_ipca12m"
+  },
+  {
+   "layer": 1,
+   "name": "us_expinf1y: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "us_expinf1y"
+  },
+  {
+   "layer": 1,
+   "name": "us_expinf1y: values in plausible range [-2, 10]",
+   "status": "pass",
+   "detail": "min -0.4807, max 4.227",
+   "series": "us_expinf1y"
+  },
+  {
+   "layer": 1,
+   "name": "us_expinf1y: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-11-01 (29 days old; allowed 75)",
+   "series": "us_expinf1y"
+  },
+  {
+   "layer": 1,
+   "name": "selic: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "selic"
+  },
+  {
+   "layer": 1,
+   "name": "selic: values in plausible range [1, 30]",
+   "status": "pass",
+   "detail": "min 2, max 26.5",
+   "series": "selic"
+  },
+  {
+   "layer": 1,
+   "name": "selic: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-11-30 (0 days old; allowed 7)",
+   "series": "selic"
+  },
+  {
+   "layer": 1,
+   "name": "fedfunds: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "fedfunds"
+  },
+  {
+   "layer": 1,
+   "name": "fedfunds: values in plausible range [0, 12]",
+   "status": "pass",
+   "detail": "min 0.05, max 6.54",
+   "series": "fedfunds"
+  },
+  {
+   "layer": 1,
+   "name": "fedfunds: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 70)",
+   "series": "fedfunds"
+  },
+  {
+   "layer": 1,
+   "name": "gdp_br_yoy: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "gdp_br_yoy"
+  },
+  {
+   "layer": 1,
+   "name": "gdp_br_yoy: values in plausible range [-15, 20]",
+   "status": "pass",
+   "detail": "min -10.1, max 12.4",
+   "series": "gdp_br_yoy"
+  },
+  {
+   "layer": 1,
+   "name": "gdp_br_yoy: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-04-01 (243 days old; allowed 250)",
+   "series": "gdp_br_yoy"
+  },
+  {
+   "layer": 1,
+   "name": "gdp_br_qoq: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "gdp_br_qoq"
+  },
+  {
+   "layer": 1,
+   "name": "gdp_br_qoq: values in plausible range [-15, 15]",
+   "status": "pass",
+   "detail": "min -8.9, max 7.9",
+   "series": "gdp_br_qoq"
+  },
+  {
+   "layer": 1,
+   "name": "gdp_br_qoq: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-04-01 (243 days old; allowed 250)",
+   "series": "gdp_br_qoq"
+  },
+  {
+   "layer": 1,
+   "name": "us_gdp: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "us_gdp"
+  },
+  {
+   "layer": 1,
+   "name": "us_gdp: values in plausible range [10000, 60000]",
+   "status": "pass",
+   "detail": "min 1.388e+04, max 2.467e+04",
+   "series": "us_gdp"
+  },
+  {
+   "layer": 1,
+   "name": "us_gdp: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-07-01 (152 days old; allowed 250)",
+   "series": "us_gdp"
+  },
+  {
+   "layer": 1,
+   "name": "ibcbr: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "ibcbr"
+  },
+  {
+   "layer": 1,
+   "name": "ibcbr: values in plausible range [50, 250]",
+   "status": "pass",
+   "detail": "min 67.2, max 118.1",
+   "series": "ibcbr"
+  },
+  {
+   "layer": 1,
+   "name": "ibcbr: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-09-01 (90 days old; allowed 110)",
+   "series": "ibcbr"
+  },
+  {
+   "layer": 1,
+   "name": "unemp_br: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "unemp_br"
+  },
+  {
+   "layer": 1,
+   "name": "unemp_br: values in plausible range [3, 20]",
+   "status": "pass",
+   "detail": "min 5.1, max 14.9",
+   "series": "unemp_br"
+  },
+  {
+   "layer": 1,
+   "name": "unemp_br: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 100)",
+   "series": "unemp_br"
+  },
+  {
+   "layer": 1,
+   "name": "unemp_us: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "unemp_us"
+  },
+  {
+   "layer": 1,
+   "name": "unemp_us: values in plausible range [2, 16]",
+   "status": "pass",
+   "detail": "min 3.4, max 14.8",
+   "series": "unemp_us"
+  },
+  {
+   "layer": 1,
+   "name": "unemp_us: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 70)",
+   "series": "unemp_us"
+  },
+  {
+   "layer": 1,
+   "name": "def_total: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "def_total"
+  },
+  {
+   "layer": 1,
+   "name": "def_total: values in plausible range [1, 10]",
+   "status": "pass",
+   "detail": "min 2.16, max 5.1",
+   "series": "def_total"
+  },
+  {
+   "layer": 1,
+   "name": "def_total: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 100)",
+   "series": "def_total"
+  },
+  {
+   "layer": 1,
+   "name": "def_pf: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "def_pf"
+  },
+  {
+   "layer": 1,
+   "name": "def_pf: values in plausible range [1, 12]",
+   "status": "pass",
+   "detail": "min 2.89, max 6.13",
+   "series": "def_pf"
+  },
+  {
+   "layer": 1,
+   "name": "def_pf: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 100)",
+   "series": "def_pf"
+  },
+  {
+   "layer": 1,
+   "name": "def_pj: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "def_pj"
+  },
+  {
+   "layer": 1,
+   "name": "def_pj: values in plausible range [0.5, 12]",
+   "status": "pass",
+   "detail": "min 1.24, max 4.06",
+   "series": "def_pj"
+  },
+  {
+   "layer": 1,
+   "name": "def_pj: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-10-01 (60 days old; allowed 100)",
+   "series": "def_pj"
+  },
+  {
+   "layer": 1,
+   "name": "us_delinq: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "us_delinq"
+  },
+  {
+   "layer": 1,
+   "name": "us_delinq: values in plausible range [0.5, 10]",
+   "status": "pass",
+   "detail": "min 1.19, max 7.35",
+   "series": "us_delinq"
+  },
+  {
+   "layer": 1,
+   "name": "us_delinq: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-04-01 (243 days old; allowed 250)",
+   "series": "us_delinq"
+  },
+  {
+   "layer": 1,
+   "name": "ibov: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "ibov"
+  },
+  {
+   "layer": 1,
+   "name": "ibov: values in plausible range [5000, 500000]",
+   "status": "pass",
+   "detail": "min 8371, max 2.091e+05",
+   "series": "ibov"
+  },
+  {
+   "layer": 1,
+   "name": "ibov: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-11-27 (3 days old; allowed 7)",
+   "series": "ibov"
+  },
+  {
+   "layer": 1,
+   "name": "sp500: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "sp500"
+  },
+  {
+   "layer": 1,
+   "name": "sp500: values in plausible range [500, 20000]",
+   "status": "pass",
+   "detail": "min 2191, max 7819",
+   "series": "sp500"
+  },
+  {
+   "layer": 1,
+   "name": "sp500: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2026-11-27 (3 days old; allowed 7)",
+   "series": "sp500"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_gdp_br: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "mcap_gdp_br"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_gdp_br: values in plausible range [5, 300]",
+   "status": "pass",
+   "detail": "min 24.87, max 98.04",
+   "series": "mcap_gdp_br"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_gdp_br: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2025-12-01 (364 days old; allowed 900)",
+   "series": "mcap_gdp_br"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_gdp_us: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "mcap_gdp_us"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_gdp_us: values in plausible range [30, 400]",
+   "status": "pass",
+   "detail": "min 78.47, max 224",
+   "series": "mcap_gdp_us"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_gdp_us: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2025-12-01 (364 days old; allowed 900)",
+   "series": "mcap_gdp_us"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_usd_br: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "mcap_usd_br"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_usd_br: values in plausible range [50, 5000]",
+   "status": "pass",
+   "detail": "min 126.8, max 1546",
+   "series": "mcap_usd_br"
+  },
+  {
+   "layer": 1,
+   "name": "mcap_usd_br: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2025-12-01 (364 days old; allowed 900)",
+   "series": "mcap_usd_br"
+  },
+  {
+   "layer": 1,
+   "name": "wb_ppp: fetched this run",
+   "status": "pass",
+   "detail": "fresh",
+   "series": "wb_ppp"
+  },
+  {
+   "layer": 1,
+   "name": "wb_ppp: values in plausible range [0.5, 10]",
+   "status": "pass",
+   "detail": "min 0.7579, max 2.554",
+   "series": "wb_ppp"
+  },
+  {
+   "layer": 1,
+   "name": "wb_ppp: latest observation recent enough",
+   "status": "pass",
+   "detail": "latest 2025-07-01 (517 days old; allowed 1100)",
+   "series": "wb_ppp"
+  },
+  {
+   "layer": 1,
+   "name": "IPCA 12m recomputed from monthly changes (433) matches published 13522",
+   "status": "pass",
+   "detail": "2026-10-01: published 4.63, recomputed 4.63",
+   "series": "ipca_12m"
+  },
+  {
+   "layer": 1,
+   "name": "PTAX monthly average recomputed from daily (SGS 1) matches SGS 3698",
+   "status": "pass",
+   "detail": "2026-10-01: published 5.1294, recomputed 5.1294",
+   "series": "ptax_m"
+  },
+  {
+   "layer": 2,
+   "name": "Unemployment: IBGE SIDRA vs BCB SGS 24369 mirror",
+   "status": "pass",
+   "detail": "2026-10-01: primary 5.100 vs alternative 5.100 (|diff| 0.000, tol 0.05)",
+   "series": "unemp_br"
+  },
+  {
+   "layer": 2,
+   "name": "IPCA 12m: BCB SGS 13522 vs IBGE SIDRA table 1737",
+   "status": "pass",
+   "detail": "2026-10-01: primary 4.630 vs alternative 4.630 (|diff| 0.000, tol 0.02)",
+   "series": "ipca_12m"
+  },
+  {
+   "layer": 2,
+   "name": "US CPI: FRED vs BLS public API (CUSR0000SA0)",
+   "status": "pass",
+   "detail": "2026-10-01: primary 337.476 vs alternative 337.476 (|diff| 0.000, tol 0.01)",
+   "series": "us_cpi"
+  }
+ ]
+}
