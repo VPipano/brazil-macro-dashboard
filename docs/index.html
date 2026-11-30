@@ -31,6 +31,7 @@ details.checks table{width:100%;border-collapse:collapse;font-size:12px;margin-t
 details.checks td{border-top:1px solid var(--border);padding:4px 6px;vertical-align:top}
 .colhead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;color:var(--muted);font-size:12px;padding:0 4px 6px}
 .row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.row.solo{grid-template-columns:minmax(0,1fr);max-width:1100px;margin-left:auto;margin-right:auto}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
 .q{color:var(--text2);margin:0 0 6px}
 .chartbox{position:relative;height:240px}
@@ -234,7 +235,8 @@ function render() {
     if (panel.quote) c1.append(el('p', 'note', 'Quotation convention: ' + panel.quote));
     c1.append(el('p', 'note', 'Transformations: ' + panel.transform));
     const dl = el('p', 'note'); dl.append(csvLink(panel)); c1.append(dl);
-    row.append(c1, ...insightCols(panel)); root.append(row);
+    if (DATA.insights_enabled) row.append(c1, ...insightCols(panel)); else { row.classList.add('solo'); row.append(c1); }
+    root.append(row);
   });
 }
 
@@ -242,7 +244,7 @@ function render() {
   try {
     DATA = await getJSON('data/data.json');
     try { VAL = await getJSON('data/validation.json'); } catch (e) {}
-    try { INS = await getJSON('data/insights.json'); } catch (e) {}
+    if (DATA.insights_enabled) { try { INS = await getJSON('data/insights.json'); } catch (e) {} }
     $('#bench').textContent = DATA.benchmark_country;
     const ys = $('#startYear');
     for (let y = new Date().getFullYear() - 1; y >= DATA.start_year; y--) { const o = el('option', null, y); o.value = y; ys.append(o); }

@@ -8,7 +8,9 @@ START_YEAR = 2000          # earliest year fetched (the page lets you zoom in)
 FOCUS_COUNTRY = "Brazil"
 BENCHMARK_COUNTRY = "United States"
 
-# Claude settings for the two "insight" columns
+# Claude "insight" columns (explanation + news). Off for now; set to True and add the
+# ANTHROPIC_API_KEY secret to turn them back on.
+INSIGHTS_ENABLED = False
 CLAUDE_MODEL = "claude-sonnet-5-5"
 CLAUDE_MAX_SEARCHES_PER_PANEL = 3
 

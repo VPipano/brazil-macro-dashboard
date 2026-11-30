@@ -22,7 +22,7 @@ def main():
     print("\n=== 2/3 Validating ===")
     summary = validate.main()
     n_ins = "skipped"
-    if "--no-insights" not in sys.argv:
+    if fetch_data.C.INSIGHTS_ENABLED and "--no-insights" not in sys.argv:
         print("\n=== 3/3 Writing insights with Claude ===")
         insights.main()
         with open(insights.OUT, encoding="utf-8") as f:

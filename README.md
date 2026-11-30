@@ -1,6 +1,6 @@
 # Brazil macro monitor
 
-A dashboard that tracks Brazil against a US benchmark, using only official sources. It refreshes itself on weekdays, checks its numbers against the sources, and has Claude write a short explanation and a news round-up for each indicator.
+A dashboard that tracks Brazil against a US benchmark, using only official sources. It refreshes itself on weekdays, checks its numbers against the sources, and can optionally have Claude write a short explanation and a news round-up for each indicator (currently switched off).
 
 | Indicator | Brazil source | US benchmark source |
 |---|---|---|
@@ -37,7 +37,8 @@ US series come from FRED. Its public CSV download works from a home connection b
 1. **Settings → Actions → General.** Scroll to *Workflow permissions*, choose **Read and write permissions**, and click **Save**.
 2. **Settings → Pages.** Under *Build and deployment → Source*, choose **GitHub Actions**.
 
-### 4. Connect Claude for the two insight columns (optional, paid)
+### 4. Claude insight columns (currently switched off)
+To turn them on later: set `INSIGHTS_ENABLED = True` in `scripts/config.py`, then:
 1. Create an API key at https://platform.claude.com, under **API keys**. The API is billed separately from a Claude.ai subscription, so add a few dollars of credit.
 2. In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**.
    - Name: `ANTHROPIC_API_KEY`

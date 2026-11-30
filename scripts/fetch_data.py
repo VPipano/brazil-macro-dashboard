@@ -235,6 +235,7 @@ def main():
         "focus_country": C.FOCUS_COUNTRY,
         "benchmark_country": C.BENCHMARK_COUNTRY,
         "start_year": C.START_YEAR,
+        "insights_enabled": C.INSIGHTS_ENABLED,
         "fetch_status": status,
         "panels": C.PANELS,
         "series": out,
