@@ -2,3 +2,4 @@ run_at_utc,result,raw_series_ok,raw_series_total,validation_pass,validation_warn
 2026-11-30T18:01:59+00:00,success,27,27,86,0,0,skipped,
 2026-11-30T18:43:06+00:00,partial,20,27,79,7,0,0/8,https://github.com/VPipano/brazil-macro-dashboard/actions/runs/46487317064
 2026-11-30T19:08:58+00:00,partial,20,27,79,7,0,0/8,https://github.com/VPipano/brazil-macro-dashboard/actions/runs/46491999960
+2026-11-30T19:13:59+00:00,partial,20,27,79,7,0,0/8,https://github.com/VPipano/brazil-macro-dashboard/actions/runs/46492917467
