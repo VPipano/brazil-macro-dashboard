@@ -1,31 +1,39 @@
 {
  "model": "claude-sonnet-5-5",
- "run_at": "2026-11-30T19:07:28+00:00",
+ "run_at": "2026-11-30T19:12:46+00:00",
  "configured": false,
  "panels": {
   "ppp": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "rer": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "gdp": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "inflation": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "rates": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "unemployment": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "default": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   },
   "equity": {
-   "error": "ANTHROPIC_API_KEY not set"
+   "error": "ANTHROPIC_API_KEY not set",
+   "stale": true
   }
  }
 }
