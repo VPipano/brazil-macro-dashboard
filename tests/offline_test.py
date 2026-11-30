@@ -104,6 +104,10 @@ def fake_get(url, accept="application/json", retries=3, timeout=60):
                     for y in range(2000, TODAY.year + 1) for q in range(1, 5) if dt.date(y, 3 * q, 1) < TODAY - dt.timedelta(days=120)]
         header = dict(D1C="Brasil (Código)", D2C="Variável (Código)", D2N="Variável", MN="Unidade de Medida", V="Valor", **hdr)
         return json.dumps([header] + [dict(D1C="1", D2N=n, D3C=c, MN=u, V=str(val)) for c, val, n, u in rows])
+    if "api.stlouisfed.org" in url:
+        code = re.search(r"series_id=([A-Z0-9]+)", url).group(1)
+        rows = fake_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}").splitlines()[1:]
+        return json.dumps({"observations": [{"date": r.split(",")[0], "value": r.split(",")[1]} for r in rows]})
     if "fred.stlouisfed" in url:
         code = re.search(r"id=([A-Z0-9]+)", url).group(1)
         spec = {"CPIAUCSL": (170, 0.0022, "m"), "EXPINF1YR": (2.5, 0, "m"), "FEDFUNDS": (2.5, 0, "m"), "UNRATE": (5.5, 0, "m"),
@@ -159,6 +163,7 @@ def main():
     F.DATA_FILE = V.DATA_FILE = I.DATA_FILE = os.path.join(tmp, "data.json")
     I.OUT = os.path.join(tmp, "insights.json")
     S.http_get = fake_get
+    os.environ["FRED_API_KEY"] = "offline-test"     # route FRED through the (mocked) API path
     ok, total = F.main()
     assert ok == total, f"only {ok}/{total} raw series parsed"
     summary = V.main()

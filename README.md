@@ -13,7 +13,7 @@ A dashboard that tracks Brazil against a US benchmark, using only official sourc
 | Taxa de inadimplência | BCB SGS 21082 / 21084 / 21083 | Fed delinquency rate (FRED `DRALACBS`) |
 | Ibovespa and market cap | B3 Ibovespa daily; World Bank market cap | S&P 500 (FRED `SP500`); World Bank market cap |
 
-FRED is read through its public CSV download, so **no FRED API key is needed**.
+US series come from FRED. Its public CSV download works from a home connection but often times out from GitHub's servers, so add a free **FRED API key** as the `FRED_API_KEY` secret (step 4b). Without the key, the US lines keep their last good values and are marked stale.
 
 ---
 
@@ -43,6 +43,11 @@ FRED is read through its public CSV download, so **no FRED API key is needed**.
    - Name: `ANTHROPIC_API_KEY`
    - Value: your key
 3. Each refresh makes 8 Claude calls with up to 3 web searches each. That is roughly **$0.30–0.60 per refresh**, or about $7–13 a month on the weekday schedule. Without the key, the dashboard still works; the two columns say insights are not configured.
+
+### 4b. Add a free FRED API key (recommended, 2 minutes)
+1. Create a free account at https://fred.stlouisfed.org (Sign in → Create account).
+2. Go to https://fredaccount.stlouisfed.org/apikeys and click **Request API Key**. Type a one-line description, such as "Class dashboard", and submit. Copy the 32-character key.
+3. In the repo: **Settings → Secrets and variables → Actions → New repository secret**. Name: `FRED_API_KEY`. Value: the key.
 
 ### 5. Run the first refresh
 1. Open the **Actions** tab. If GitHub asks, click **I understand my workflows, go ahead and enable them**.
