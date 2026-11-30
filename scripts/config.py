@@ -49,24 +49,25 @@ RAW = {
                         unit="%", freq="Monthly", source="Federal Reserve Bank of Cleveland via FRED (EXPINF1YR)",
                         max_lag_days=75, range=(-2, 10)),
     # Rates
-    "selic": dict(kind="sgs", code=432, daily=True, label="Selic target rate (Copom)", unit="% p.a.", freq="Daily",
+    "selic": dict(kind="sgs", code=432, daily=True, label="Brazil Selic target rate (Copom)", unit="% p.a.", freq="Daily",
                   source="Banco Central do Brasil, SGS series 432", max_lag_days=7, range=(1, 30)),
-    "fedfunds": dict(kind="fred", code="FEDFUNDS", label="Effective federal funds rate", unit="% p.a.",
+    "fedfunds": dict(kind="fred", code="FEDFUNDS", label="US effective federal funds rate", unit="% p.a.",
                      freq="Monthly", source="Federal Reserve Board via FRED (FEDFUNDS)", max_lag_days=70, range=(0, 12)),
     # Activity
-    "gdp_br_yoy": dict(kind="sidra", table=5932, variable=6561, extra="/c11255/90707",
-                       expect_name="mesmo período do ano anterior", label="Brazil real GDP, y/y",
-                       unit="% y/y", freq="Quarterly", source="IBGE, Contas Nacionais Trimestrais (SIDRA table 5932)",
-                       max_lag_days=250, range=(-15, 20)),
-    "gdp_br_qoq": dict(kind="sidra", table=5932, variable=6564, extra="/c11255/90707",
-                       expect_name="imediatamente anterior", label="Brazil real GDP, q/q seasonally adjusted",
-                       unit="% q/q", freq="Quarterly", source="IBGE, Contas Nacionais Trimestrais (SIDRA table 5932)",
-                       max_lag_days=250, range=(-15, 15)),
-    "us_gdp": dict(kind="fred", code="GDPC1", label="US real GDP (chained 2017 USD, SAAR)", unit="Billions USD",
+    "gdp_br_nom": dict(kind="sidra", table=1846, variable=585, extra="/c11255/90707",
+                       expect_name="preços correntes", label="Brazil nominal GDP (quarter)",
+                       unit="BRL millions", freq="Quarterly", source="IBGE, Contas Nacionais Trimestrais (SIDRA table 1846)",
+                       max_lag_days=250, range=(100000, 10000000)),
+    "gdp_br_real": dict(kind="sidra", table=1621, variable=584, extra="/c11255/90707",
+                        expect_name="ajuste sazonal", label="Brazil real GDP volume index, seasonally adjusted",
+                        unit="Index, 1995=100", freq="Quarterly", source="IBGE, Contas Nacionais Trimestrais (SIDRA table 1621)",
+                        max_lag_days=250, range=(50, 400)),
+    "us_gdp": dict(kind="fred", code="GDPC1", label="US real GDP (chained 2017 USD, SAAR)", unit="USD billions",
                    freq="Quarterly", source="US Bureau of Economic Analysis via FRED (GDPC1)", max_lag_days=250,
                    range=(10000, 60000)),
-    "ibcbr": dict(kind="sgs", code=24363, label="IBC-Br activity index (not seasonally adjusted)", unit="Index (BCB base year)",
-                  freq="Monthly", source="Banco Central do Brasil, SGS series 24363", max_lag_days=110, range=(50, 250)),
+    "us_gdp_nom": dict(kind="fred", code="GDP", label="US nominal GDP (SAAR)", unit="USD billions",
+                       freq="Quarterly", source="US Bureau of Economic Analysis via FRED (GDP)", max_lag_days=250,
+                       range=(9000, 80000)),
     # Labour
     "unemp_br": dict(kind="sidra", table=6381, variable=4099, expect_name="Taxa de desocupação",
                      label="Brazil unemployment rate (PNAD Contínua, rolling quarter)", unit="% of labour force",
@@ -90,18 +91,6 @@ RAW = {
                  source="B3, Ibovespa daily evolution", max_lag_days=7, range=(5000, 500000)),
     "sp500": dict(kind="fred", code="SP500", label="S&P 500 (closing level)", unit="Points", freq="Daily",
                   source="S&P Dow Jones Indices via FRED (SP500)", max_lag_days=7, range=(500, 20000)),
-    "mcap_gdp_br": dict(kind="wb", country="BRA", code="CM.MKT.LCAP.GD.ZS", month=12,
-                        label="Brazil: market cap of listed domestic companies", unit="% of GDP", freq="Annual",
-                        source="World Bank WDI (CM.MKT.LCAP.GD.ZS), from World Federation of Exchanges",
-                        max_lag_days=900, range=(5, 300)),
-    "mcap_gdp_us": dict(kind="wb", country="USA", code="CM.MKT.LCAP.GD.ZS", month=12,
-                        label="US: market cap of listed domestic companies", unit="% of GDP", freq="Annual",
-                        source="World Bank WDI (CM.MKT.LCAP.GD.ZS), from World Federation of Exchanges",
-                        max_lag_days=900, range=(30, 400)),
-    "mcap_usd_br": dict(kind="wb", country="BRA", code="CM.MKT.LCAP.CD", month=12, scale=1e-9,
-                        label="Brazil: market cap of listed domestic companies", unit="USD billions", freq="Annual",
-                        source="World Bank WDI (CM.MKT.LCAP.CD), from World Federation of Exchanges",
-                        max_lag_days=900, range=(50, 5000)),
     # PPP
     "wb_ppp": dict(kind="wb", country="BRA", code="PA.NUS.PPP", month=7,
                    label="PPP conversion factor, GDP (World Bank ICP)", unit="BRL per international $",
@@ -117,6 +106,12 @@ CROSS_CHECKS = [
          alt=dict(kind="sidra", table=1737, variable=2265, expect_name="12 meses"), tol=0.02),
     dict(name="US CPI: FRED vs BLS public API (CUSR0000SA0)", series="us_cpi",
          alt=dict(kind="bls", code="CUSR0000SA0"), tol=0.01),
+]
+
+# Our dollar GDP (IBGE BRL GDP / BCB PTAX; BEA for US) vs World Bank current-USD GDP, last full year
+GDP_USD_CHECKS = [
+    dict(name="Brazil GDP in USD: own calculation vs World Bank (NY.GDP.MKTP.CD)", series="gdp_br_usd", country="BRA", tol_pct=3.0),
+    dict(name="US GDP in USD: own calculation vs World Bank (NY.GDP.MKTP.CD)", series="gdp_us_usd", country="USA", tol_pct=3.0),
 ]
 
 # Official pages a human can open to check a number (validation layer 3).
@@ -139,56 +134,78 @@ BR, US, C3, C4 = "br", "us", "c3", "c4"
 PANELS = [
     dict(id="ppp", title="Purchasing power parity",
          question="Is the real cheap or expensive relative to what inflation differentials imply?",
+         intro=("Relative PPP says the exchange rate should move with the inflation gap between Brazil and the US. "
+                "When the market rate (PTAX) sits above the PPP-implied rate, a dollar buys more in Brazil than PPP "
+                "predicts: the real is cheap (green). Below it, the real is expensive (red)."),
          quote="BRL per USD (higher = weaker real).",
          transform=("Relative-PPP rate = PTAX × (IPCA index ÷ US CPI index), scaled so the average gap since 2000 is "
                     "zero. The World Bank PPP factor is an absolute-PPP benchmark (what 1 USD of spending buys in Brazil)."),
          charts=[
              dict(title="Market rate vs PPP benchmarks", unit="BRL per USD",
+                  shade=dict(series="ptax_m", target="ppp_implied"),
                   series=[("ptax_m", BR, "line"), ("ppp_implied", C3, "dash"), ("wb_ppp", C4, "step")]),
-             dict(title="Misalignment vs relative PPP", unit="% (positive = real undervalued)",
+             dict(title="Misalignment vs relative PPP", unit="% (positive = real cheap)",
+                  shade=dict(series="ppp_gap", target="origin"),
                   series=[("ppp_gap", BR, "line")], zero=True),
          ]),
     dict(id="rer", title="Real exchange rate",
          question="Has Brazil become more or less competitive in real terms?",
+         intro=("A real exchange rate adjusts the nominal rate for inflation, so it shows whether Brazilian goods are "
+                "getting cheaper or dearer for foreigners. Higher = real weaker in real terms = Brazil more competitive. "
+                "The three lines answer slightly different questions: "
+                "(1) Bilateral RER, own calculation: real vs the US dollar only, computed here from PTAX, US CPI and IPCA. "
+                "(2) Real exchange rate index vs USD (BCB series 11753): the central bank's official version of the same "
+                "real-vs-dollar measure; it tracks line 1 closely, with small gaps from its own deflators and averaging. "
+                "(3) Real effective exchange rate (REER, BCB series 11752): the real against a trade-weighted basket of the currencies "
+                "of Brazil's main trading partners, each adjusted for that partner's inflation. It measures overall competitiveness, not just against the US."),
          quote="Index, average since 2000 = 100. Higher = real weaker in real terms (more competitive).",
-         transform=("Own bilateral RER = PTAX × US CPI ÷ IPCA index. BCB's series 11753 (vs USD) and 11752 "
-                    "(trade-weighted) are rebased from Jun 1994=100 to the same 2000-to-date average."),
+         transform=("Own bilateral RER = PTAX × US CPI ÷ IPCA index. BCB's series 11753 and 11752 are rebased from "
+                    "Jun 1994=100 to the same 2000-to-date average."),
          charts=[dict(title="Real exchange rate indices", unit="Index (avg 2000–latest = 100)",
                       series=[("rer_own", BR, "line"), ("rer_bcb_usd_rb", C3, "dash"), ("reer_bcb_rb", C4, "line")])]),
     dict(id="gdp", title="GDP and growth",
-         question="How fast is the Brazilian economy growing compared with the US?",
+         question="How big is each economy in dollars, and how much has each grown since the start of the period?",
+         intro=("The first chart shows the size of each economy in current US dollars on a logarithmic scale, so equal "
+                "vertical distances mean equal percentage changes; Brazil's dollar GDP also moves with the exchange rate. "
+                "The second strips out prices and currency: real GDP divided by its value at the start of the selected "
+                "period, so 1.10 means the economy is 10% larger than when the chart starts."),
          quote="",
-         transform=("Brazil growth rates are published by IBGE. US rates are computed from real GDP (GDPC1): "
-                    "q/q is NOT annualized, to match IBGE. The IBC-Br is a separate monthly BCB activity index, "
-                    "not GDP; its y/y is computed from the unadjusted index."),
+         transform=("Dollar GDP = sum of the last 4 quarters. Brazil: IBGE nominal GDP in BRL ÷ average PTAX over the same "
+                    "12 months. US: average of BEA's annualized nominal GDP over the last 4 quarters. Growth ratio = real "
+                    "GDP (IBGE seasonally adjusted volume index; BEA GDPC1) ÷ its value in the first quarter shown."),
          charts=[
-             dict(title="Official GDP (IBGE / BEA): real growth, y/y", unit="% y/y",
-                  series=[("gdp_br_yoy", BR, "line"), ("gdp_us_yoy", US, "line")], zero=True),
-             dict(title="Official GDP: real growth, q/q seasonally adjusted (not annualized)", unit="% q/q",
-                  series=[("gdp_br_qoq", BR, "bar"), ("gdp_us_qoq", US, "bar")], zero=True),
-             dict(title="IBC-Br, BCB monthly activity index: a GDP PROXY, NOT GDP", unit="% y/y", proxy=True,
-                  series=[("ibcbr_yoy", C3, "line")], zero=True),
+             dict(title="Nominal GDP in US dollars (last 4 quarters, log scale)", unit="USD billions (log scale)",
+                  log=True, series=[("gdp_br_usd", BR, "line"), ("gdp_us_usd", US, "line")]),
+             dict(title="Real GDP relative to the start of the period (start = 1.0)", unit="Ratio to first quarter shown",
+                  rebase_to=1, series=[("gdp_br_real", BR, "line"), ("us_gdp", US, "line")]),
          ]),
     dict(id="inflation", title="Inflation",
          question="Is inflation inside the central bank's target band, and how does it compare with the US?",
+         intro=("The green band is Brazil's inflation target range, set each year by the National Monetary Council (CMN) "
+                "and pursued by the Banco Central do Brasil (currently 3% ± 1.5 points). The US Federal Reserve targets 2% "
+                "on a different index (PCE), so no US band is drawn."),
          quote="",
          transform=("IPCA 12-month change as published (SGS 13522). US CPI y/y computed from the CPI index. "
                     "Target band = CMN inflation target ± tolerance for each year."),
-         charts=[dict(title="Consumer inflation, 12-month change", unit="% y/y",
+         charts=[dict(title="Consumer inflation, 12-month change", unit="% change vs 12 months earlier",
                       series=[("ipca_12m", BR, "line"), ("us_cpi_yoy", US, "line"),
                               ("target_hi", "band", "band"), ("target_lo", "band", "band")], zero=True)]),
     dict(id="rates", title="Interest rates",
          question="How tight is monetary policy, in nominal and in real terms?",
+         intro=("Policy rates are quoted as an annual rate (% per year). Brazil: the Selic target set by the BCB's Copom. "
+                "US: the effective federal funds rate, the average rate banks actually charge each other for overnight "
+                "loans, which the Fed steers into its target range; it is the US counterpart of the Selic. "
+                "The real rate subtracts the inflation people expect over the next 12 months, (1 + nominal) ÷ "
+                "(1 + expected inflation) − 1. It shows how restrictive policy really is: a 14% Selic with 5% expected "
+                "inflation is a real rate of about 8.6%."),
          quote="",
-         transform=("Policy rates at end of month. Real ex-ante = (1+i)/(1+expected inflation)−1, using the BCB "
-                    "Focus 12-month IPCA median and the Cleveland Fed 1-year expectation. Real ex-post uses "
-                    "realized 12-month inflation."),
+         transform=("Policy rates at end of month. Expected inflation: BCB Focus survey 12-month IPCA median (Brazil) and "
+                    "Cleveland Fed 1-year expected inflation (US)."),
          charts=[
-             dict(title="Nominal policy rates", unit="% p.a.",
+             dict(title="Nominal policy rates", unit="% per year",
                   series=[("selic_m", BR, "line"), ("fedfunds", US, "line")]),
-             dict(title="Real policy rates", unit="% p.a.",
-                  series=[("real_exante_br", BR, "line"), ("real_expost_br", BR, "dash"),
-                          ("real_exante_us", US, "line"), ("real_expost_us", US, "dash")], zero=True),
+             dict(title="Real policy rates (nominal rate minus expected inflation)", unit="% per year, inflation-adjusted",
+                  series=[("real_exante_br", BR, "line"), ("real_exante_us", US, "line")], zero=True),
          ]),
     dict(id="unemployment", title="Unemployment rate",
          question="How slack is the labour market?",
@@ -204,22 +221,15 @@ PANELS = [
                     "US line counts loans 30+ days delinquent at commercial banks, quarterly. It is a looser "
                     "definition, so compare trends, not levels."),
          charts=[dict(title="Loans in default", unit="% of loan book",
-                      series=[("def_total", BR, "line"), ("def_pf", C3, "line"), ("def_pj", C4, "line"),
+                      series=[("def_total", BR, "line"), ("def_pf", "br2", "line"), ("def_pj", "br3", "line"),
                               ("us_delinq", US, "dash")])]),
-    dict(id="equity", title="Stock market: Ibovespa and market capitalisation",
+    dict(id="equity", title="Stock market: Ibovespa vs S&P 500",
          question="How are Brazilian equities doing, in local currency and in dollars?",
          quote="",
-         transform=("Ibovespa in USD = index points ÷ PTAX of the same day. Index lines are rebased to 100 at the "
-                    "start of the selected period. Market cap is the World Bank's annual total for all listed "
-                    "domestic companies, since no free official time series of the Ibovespa's own market cap exists."),
-         charts=[
-             dict(title="Equity indices, rebased to 100 at period start", unit="Index", rebase=True,
-                  series=[("ibov", BR, "line"), ("ibov_usd", C3, "line"), ("sp500", US, "line")]),
-             dict(title="Stock market capitalisation", unit="% of GDP", min_years=10,
-                  series=[("mcap_gdp_br", BR, "bar"), ("mcap_gdp_us", US, "bar")]),
-             dict(title="Brazil stock market capitalisation in dollars", unit="USD billions", min_years=10,
-                  series=[("mcap_usd_br", BR, "bar")]),
-         ]),
+         transform=("Ibovespa in USD = index points ÷ PTAX of the same day. All lines are rebased to 100 at the start "
+                    "of the selected period."),
+         charts=[dict(title="Equity indices, rebased to 100 at period start", unit="Index (period start = 100)",
+                      rebase=True, series=[("ibov", BR, "line"), ("ibov_usd", C3, "line"), ("sp500", US, "line")])]),
 ]
 
 # Inflation targets set by the CMN: year -> (target, tolerance)

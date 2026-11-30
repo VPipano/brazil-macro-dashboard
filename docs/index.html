@@ -6,10 +6,10 @@
 <title>Brazil macro monitor</title>
 <style>
 .viz-root{color-scheme:light;--bg:#f7f7f5;--surface:#ffffff;--text:#191919;--text2:#666666;--muted:#8a8a8a;--border:#e4e4e0;
-  --br:#008a17;--us:#257de0;--c3:#f47230;--c4:#6a4ce2;--band:rgba(120,120,120,.16);--grid:#ececec;
+  --br:#008a17;--br2:#0b4f17;--br3:#57c26a;--us:#257de0;--c3:#f47230;--c4:#6a4ce2;--band:rgba(0,138,23,.16);--cheap:rgba(0,138,23,.16);--expensive:rgba(236,70,71,.16);--grid:#ececec;
   --warn-bg:#fff4d6;--warn-text:#7a5300;--fail-bg:#fde8e8;--fail-text:#a32d2d;--ok-bg:#e6f4ea;--ok-text:#1e6b32}
 @media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--bg:#121212;--surface:#191919;--text:#efefef;--text2:#a8a8a8;
-  --muted:#8a8a8a;--border:#2e2e2e;--br:#0aac23;--us:#338ced;--c3:#e76624;--c4:#9887ef;--band:rgba(200,200,200,.14);--grid:#262626;
+  --muted:#8a8a8a;--border:#2e2e2e;--br:#0aac23;--br2:#8fe39c;--br3:#087a1b;--us:#338ced;--c3:#e76624;--c4:#9887ef;--band:rgba(10,172,35,.18);--cheap:rgba(10,172,35,.2);--expensive:rgba(235,98,99,.22);--grid:#262626;
   --warn-bg:#3a2e10;--warn-text:#f0c96a;--fail-bg:#3d1c1c;--fail-text:#f39b9b;--ok-bg:#16301d;--ok-text:#8fd6a2}}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5}
@@ -34,6 +34,7 @@ details.checks td{border-top:1px solid var(--border);padding:4px 6px;vertical-al
 .row.solo{grid-template-columns:minmax(0,1fr);max-width:1100px;margin-left:auto;margin-right:auto}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
 .q{color:var(--text2);margin:0 0 6px}
+.intro{font-size:13px;margin:0 0 8px;max-width:900px}
 .chartbox{position:relative;height:240px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--text2);margin:4px 0}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
@@ -78,7 +79,7 @@ details.checks td{border-top:1px solid var(--border);padding:4px 6px;vertical-al
 const $ = (s, el=document) => el.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const css = v => getComputedStyle($('.viz-root')).getPropertyValue(v).trim();
-const fmt = (v, d=2) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const fmt = (v, d) => { if (v == null || isNaN(v)) return '—'; if (d == null) d = Math.abs(v) >= 1000 ? 0 : 2; return Number(v).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d}); };
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : null;
 const fmtTime = iso => {
   if (!iso) return '—';
@@ -129,18 +130,19 @@ function buildChart(box, spec, start) {
   const minStart = spec.min_years ? new Date(new Date().getFullYear() - spec.min_years, 0, 1) : start;
   const from = minStart < start ? minStart : start;
   const fromIso = from.toISOString().slice(0, 10);
-  const datasets = [];
+  const datasets = [], idx = {};
   const legend = el('div', 'legend');
+  const rebaseTo = spec.rebase ? 100 : spec.rebase_to;
   spec.series.forEach(([sid, slot, style]) => {
     const s = DATA.series[sid]; if (!s) return;
     let pts = s.points.filter(p => p[0] >= fromIso);
-    if (spec.rebase && pts.length) { const b = pts[0][1]; pts = pts.map(p => [p[0], p[1] / b * 100]); }
+    if (rebaseTo && pts.length) { const b = pts[0][1]; pts = pts.map(p => [p[0], p[1] / b * rebaseTo]); }
     const ds = Object.assign({label: s.label, data: pts.map(p => ({x: p[0], y: p[1]})), type: 'line'}, seriesStyle(slot, style));
     if (slot === 'band') {
-      ds.label = sid === 'target_hi' ? 'Inflation target band (CMN)' : '_band_lo';
+      ds.label = sid === 'target_hi' ? 'Brazil inflation target band (CMN)' : '_band_lo';
       ds.borderWidth = 0; if (sid === 'target_hi') ds.fill = '+1'; ds.stepped = true;
     }
-    datasets.push(ds);
+    idx[sid] = datasets.length; datasets.push(ds);
     if (ds.label !== '_band_lo') {
       const item = el('span'); const sw = el('i'); sw.style.background = slot === 'band' ? css('--band') : ds.borderColor;
       if (style === 'dash' || style === 'step') sw.style.background = `repeating-linear-gradient(90deg, ${ds.borderColor} 0 5px, transparent 5px 8px)`;
@@ -148,6 +150,14 @@ function buildChart(box, spec, start) {
       item.append(sw, document.createTextNode(ds.label + (s.stale ? ' (stale)' : ''))); legend.append(item);
     }
   });
+  if (spec.shade && idx[spec.shade.series] != null) {
+    const tgt = spec.shade.target === 'origin' ? 'origin' : idx[spec.shade.target];
+    datasets[idx[spec.shade.series]].fill = {target: tgt, above: css('--cheap'), below: css('--expensive')};
+    [['Real cheap vs PPP (undervalued)', '--cheap'], ['Real expensive vs PPP (overvalued)', '--expensive']].forEach(([t, v]) => {
+      const item = el('span'); const sw = el('i'); sw.style.background = css(v); sw.style.height = '10px';
+      item.append(sw, document.createTextNode(t)); legend.append(item);
+    });
+  }
   box.append(legend);
   const wrap = el('div', 'chartbox'); const cv = el('canvas'); wrap.append(cv); box.append(wrap);
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', spec.title);
@@ -161,7 +171,9 @@ function buildChart(box, spec, start) {
         callbacks: {label: c => `${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
       scales: {
         x: {type: 'time', min: fromIso, time: {tooltipFormat: 'dd MMM yyyy'}, grid: {display: false}, ticks: {color: txt, maxTicksLimit: 8}},
-        y: {grid: {color: c => spec.zero && c.tick && c.tick.value === 0 ? txt : grid}, ticks: {color: txt},
+        y: {type: spec.log ? 'logarithmic' : 'linear',
+            grid: {color: c => spec.zero && c.tick && c.tick.value === 0 ? txt : grid},
+            ticks: spec.log ? {color: txt} : {color: txt, callback: v => fmt(v, Math.abs(v) >= 100 || Number.isInteger(v) ? 0 : (Math.abs(v) < 2 ? 2 : 1))},
             title: {display: true, text: spec.unit, color: txt}}
       }
     }
@@ -226,6 +238,7 @@ function render() {
   DATA.panels.forEach(panel => {
     const row = el('div', 'row'); const c1 = el('div', 'card');
     c1.append(el('h2', null, panel.title), el('p', 'q', panel.question));
+    if (panel.intro) c1.append(el('p', 'intro', panel.intro));
     panel.charts.forEach(ch => {
       c1.append(el('h3', null, ch.title));
       if (ch.proxy) c1.append(el('div', 'proxy', 'Not GDP. The IBC-Br is the central bank’s monthly activity index, built from sector indicators. It is used to anticipate GDP between IBGE’s quarterly releases and often differs from it.'));

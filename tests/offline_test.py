@@ -97,6 +97,11 @@ def fake_get(url, accept="application/json", retries=3, timeout=60):
         elif t == 1737:
             hdr = {"D3C": "Mês (Código)"}
             rows = [(f"{m.year}{m.month:02d}", val, "IPCA - Variação acumulada em 12 meses", "%") for m, val in sorted(ipca12().items())]
+        elif t in (1846, 1621):
+            hdr = {"D3C": "Trimestre (Código)"}
+            name = "Valores a preços correntes" if v == 585 else "Série encadeada do índice de volume trimestral com ajuste sazonal"
+            rows = [(f"{y}0{q}", round((300000 * 1.025 ** ((y - 2000) * 4 + q)) if v == 585 else 100 * 1.006 ** ((y - 2000) * 4 + q), 2), name, "x")
+                    for y in range(2000, TODAY.year + 1) for q in range(1, 5) if dt.date(y, 3 * q, 1) < TODAY - dt.timedelta(days=120)]
         else:
             hdr = {"D3C": "Trimestre (Código)"}
             name = "Taxa trimestral (em relação ao mesmo período do ano anterior)" if v == 6561 else "Taxa trimestre contra trimestre imediatamente anterior"
@@ -111,7 +116,7 @@ def fake_get(url, accept="application/json", retries=3, timeout=60):
     if "fred.stlouisfed" in url:
         code = re.search(r"id=([A-Z0-9]+)", url).group(1)
         spec = {"CPIAUCSL": (170, 0.0022, "m"), "EXPINF1YR": (2.5, 0, "m"), "FEDFUNDS": (2.5, 0, "m"), "UNRATE": (5.5, 0, "m"),
-                "GDPC1": (13000, 0.005, "q"), "DRALACBS": (2.5, 0, "q"), "SP500": (2000, 0.0003, "d")}[code]
+                "GDPC1": (13000, 0.005, "q"), "GDP": (10000, 0.009, "q"), "DRALACBS": (2.5, 0, "q"), "SP500": (2000, 0.0003, "d")}[code]
         lines = [f"observation_date,{code}"]
         base, g, f = spec
         if f == "d":
@@ -132,7 +137,7 @@ def fake_get(url, accept="application/json", retries=3, timeout=60):
         return json.dumps({"value": vals})
     if "worldbank" in url:
         code = re.search(r"indicator/([A-Z.]+)", url).group(1); c = re.search(r"country/([A-Z]+)", url).group(1)
-        base = {"CM.MKT.LCAP.GD.ZS": 40 if c == "BRA" else 150, "CM.MKT.LCAP.CD": 8e11, "PA.NUS.PPP": 2.0}[code]
+        base = {"CM.MKT.LCAP.GD.ZS": 40 if c == "BRA" else 150, "CM.MKT.LCAP.CD": 8e11, "PA.NUS.PPP": 2.0, "NY.GDP.MKTP.CD": 2e12 if c == "BRA" else 2.5e13}[code]
         rows = [{"indicator": {"value": code}, "date": str(y), "value": wave(y, base, base / 5)} for y in range(TODAY.year - 1, 1999, -1)]
         return json.dumps([{"lastupdated": "2026-11-11"}, rows])
     if "b3.com.br" in url:

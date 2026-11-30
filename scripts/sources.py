@@ -104,7 +104,6 @@ def sidra(table, variable, extra="", expect_name=None, period="all"):
 # With a free FRED_API_KEY (env var / GitHub secret) we use the official API, which is
 # reliable from cloud servers. Without it we fall back to the public CSV download, which
 # works from home connections but often times out from GitHub's servers.
-BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
 def fred(code, start_year):
@@ -120,7 +119,7 @@ def fred(code, start_year):
             raise SourceError(f"FRED API {code}: no observations")
         return out, {"api_url": url.replace(key, "<key>")}
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start_year}-01-01"
-    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/csv,*/*"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/csv"})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
             txt = r.read().decode("utf-8-sig")

@@ -152,37 +152,52 @@ def derive(raw):
         if have(k):
             add(k + "_rb", rebase_avg(raw[k]), C.RAW[k]["label"], "Index, avg 2000–latest = 100", "Monthly",
                 C.RAW[k]["source"], "Rebased from Jun 1994=100 to 2000–latest average = 100", [k])
-    # GDP
-    if have("us_gdp"):
-        add("gdp_us_yoy", pct_change(raw["us_gdp"], 12), "US real GDP, y/y", "% y/y", "Quarterly",
-            C.RAW["us_gdp"]["source"], "y/y % change of GDPC1", ["us_gdp"])
-        add("gdp_us_qoq", pct_change(raw["us_gdp"], 3), "US real GDP, q/q SA (not annualized)", "% q/q",
-            "Quarterly", C.RAW["us_gdp"]["source"], "q/q % change of GDPC1 (not annualized)", ["us_gdp"])
-    if have("ibcbr"):
-        add("ibcbr_yoy", pct_change(raw["ibcbr"], 12), "IBC-Br activity index, y/y (GDP proxy, not GDP)", "% y/y",
-            "Monthly", C.RAW["ibcbr"]["source"], "y/y % change of the unadjusted index", ["ibcbr"])
+    # GDP in dollars: sum of the last 4 quarters
+    def add_months(d, k):
+        y, m = int(d[:4]), int(d[5:7]) - 1 + k
+        return f"{y + m // 12:04d}-{m % 12 + 1:02d}-01"
+
+    if have("gdp_br_nom", "ptax_m"):
+        q, fx, out = dict(raw["gdp_br_nom"]), dict(raw["ptax_m"]), []
+        for d in sorted(q):
+            quarters = [add_months(d, -3 * k) for k in range(4)]
+            months = [add_months(d, k) for k in range(-9, 3)]
+            if all(x in q for x in quarters) and all(m in fx for m in months):
+                brl = sum(q[x] for x in quarters)                    # BRL millions, 4 quarters
+                out.append((d, brl / (sum(fx[m] for m in months) / 12) / 1000))
+        add("gdp_br_usd", out, "Brazil nominal GDP in USD", "USD billions", "Quarterly (rolling 4 quarters)",
+            "Computed from IBGE SIDRA 1846 and BCB PTAX (SGS 3698)",
+            "Sum of last 4 quarters of nominal GDP in BRL ÷ average PTAX over the same 12 months", ["gdp_br_nom", "ptax_m"])
+    if have("us_gdp_nom"):
+        q, out = dict(raw["us_gdp_nom"]), []
+        for d in sorted(q):
+            quarters = [add_months(d, -3 * k) for k in range(4)]
+            if all(x in q for x in quarters):
+                out.append((d, sum(q[x] for x in quarters) / 4))
+        add("gdp_us_usd", out, "US nominal GDP in USD", "USD billions", "Quarterly (rolling 4 quarters)",
+            C.RAW["us_gdp_nom"]["source"], "Average of the annualized quarterly level over the last 4 quarters", ["us_gdp_nom"])
     # Inflation band
     lo, hi, _ = target_band()
-    add("target_lo", lo, "Inflation target band (lower)", "% y/y", "Annual target", "CMN / Banco Central do Brasil",
+    add("target_lo", lo, "Brazil inflation target band, lower (CMN)", "% y/y", "Annual target", "CMN / Banco Central do Brasil",
         "Target minus tolerance", [])
-    add("target_hi", hi, "Inflation target band (upper)", "% y/y", "Annual target", "CMN / Banco Central do Brasil",
+    add("target_hi", hi, "Brazil inflation target band, upper (CMN)", "% y/y", "Annual target", "CMN / Banco Central do Brasil",
         "Target plus tolerance", [])
     # Rates
     if have("selic"):
         raw["selic_m"] = monthly(raw["selic"], "last")
-        add("selic_m", raw["selic_m"], "Selic target, end of month", "% p.a.", "Monthly (from daily)",
+        add("selic_m", raw["selic_m"], "Brazil Selic target (end of month)", "% p.a.", "Monthly (from daily)",
             C.RAW["selic"]["source"], "Last daily value in each month", ["selic"])
     fisher = lambda i, p: ((1 + i / 100) / (1 + p / 100) - 1) * 100   # noqa: E731
     if have("selic_m", "focus_ipca12m"):
         add("real_exante_br", combine(raw["selic_m"], monthly(raw["focus_ipca12m"]), fisher),
-            "Brazil real rate, ex-ante", "% p.a.", "Monthly", "Computed from BCB SGS 432 and Focus survey",
+            "Brazil real rate (Selic − expected inflation)", "% p.a.", "Monthly", "Computed from BCB SGS 432 and Focus survey",
             "(1+Selic)/(1+Focus 12m IPCA median)−1", ["selic", "focus_ipca12m"])
     if have("selic_m", "ipca_12m"):
         add("real_expost_br", combine(raw["selic_m"], raw["ipca_12m"], fisher), "Brazil real rate, ex-post",
             "% p.a.", "Monthly", "Computed from BCB SGS 432 and 13522", "(1+Selic)/(1+IPCA 12m)−1",
             ["selic", "ipca_12m"])
     if have("fedfunds", "us_expinf1y"):
-        add("real_exante_us", combine(raw["fedfunds"], raw["us_expinf1y"], fisher), "US real rate, ex-ante",
+        add("real_exante_us", combine(raw["fedfunds"], raw["us_expinf1y"], fisher), "US real rate (fed funds − expected inflation)",
             "% p.a.", "Monthly", "Computed from FRED FEDFUNDS and EXPINF1YR", "(1+FF)/(1+expected inflation)−1",
             ["fedfunds", "us_expinf1y"])
     if have("fedfunds") and "us_cpi_yoy" in D:

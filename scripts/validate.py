@@ -100,6 +100,25 @@ def main():
         except Exception as e:
             check(R, 2, cc["name"], False, f"alternative route unavailable: {e}"[:300], key, warn=True)
 
+    # Dollar GDP: our 4-quarter sum ending in Q4 vs World Bank annual current-USD GDP
+    for cc in C.GDP_USD_CHECKS:
+        s = series.get(cc["series"])
+        try:
+            wb, _ = S.worldbank(cc["country"], "NY.GDP.MKTP.CD", today.year - 6, month=10, scale=1e-9)
+            mine = dict(tuple(p) for p in (s or {}).get("points", []))
+            common = sorted(set(dict(wb)) & set(mine))
+            if not common:
+                check(R, 2, cc["name"], False, "no overlapping year", cc["series"], warn=True)
+                continue
+            d = common[-1]
+            other = dict(wb)[d]
+            diff = abs(mine[d] / other - 1) * 100
+            check(R, 2, cc["name"], diff <= cc["tol_pct"],
+                  f"{d[:4]}: ours {mine[d]:,.0f} vs World Bank {other:,.0f} USD bn ({diff:.1f}% apart, tol {cc['tol_pct']}%)",
+                  cc["series"])
+        except Exception as e:
+            check(R, 2, cc["name"], False, f"World Bank unavailable: {e}"[:300], cc["series"], warn=True)
+
     # ---------------- Layer 3: manual checklist
     rows = []
     for key, spec in C.RAW.items():
