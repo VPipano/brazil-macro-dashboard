@@ -185,24 +185,24 @@ def derive(raw):
     # Rates
     if have("selic"):
         raw["selic_m"] = monthly(raw["selic"], "last")
-        add("selic_m", raw["selic_m"], "Brazil Selic target (end of month)", "% p.a.", "Monthly (from daily)",
+        add("selic_m", raw["selic_m"], "Brazil Selic target (end of month)", "% per year", "Monthly (from daily)",
             C.RAW["selic"]["source"], "Last daily value in each month", ["selic"])
     fisher = lambda i, p: ((1 + i / 100) / (1 + p / 100) - 1) * 100   # noqa: E731
     if have("selic_m", "focus_ipca12m"):
         add("real_exante_br", combine(raw["selic_m"], monthly(raw["focus_ipca12m"]), fisher),
-            "Brazil real rate (Selic − expected inflation)", "% p.a.", "Monthly", "Computed from BCB SGS 432 and Focus survey",
+            "Brazil real rate (Selic − expected inflation)", "% per year", "Monthly", "Computed from BCB SGS 432 and Focus survey",
             "(1+Selic)/(1+Focus 12m IPCA median)−1", ["selic", "focus_ipca12m"])
     if have("selic_m", "ipca_12m"):
         add("real_expost_br", combine(raw["selic_m"], raw["ipca_12m"], fisher), "Brazil real rate, ex-post",
-            "% p.a.", "Monthly", "Computed from BCB SGS 432 and 13522", "(1+Selic)/(1+IPCA 12m)−1",
+            "% per year", "Monthly", "Computed from BCB SGS 432 and 13522", "(1+Selic)/(1+IPCA 12m)−1",
             ["selic", "ipca_12m"])
     if have("fedfunds", "us_expinf1y"):
         add("real_exante_us", combine(raw["fedfunds"], raw["us_expinf1y"], fisher), "US real rate (fed funds − expected inflation)",
-            "% p.a.", "Monthly", "Computed from FRED FEDFUNDS and EXPINF1YR", "(1+FF)/(1+expected inflation)−1",
+            "% per year", "Monthly", "Computed from FRED FEDFUNDS and EXPINF1YR", "(1+FF)/(1+expected inflation)−1",
             ["fedfunds", "us_expinf1y"])
     if have("fedfunds") and "us_cpi_yoy" in D:
         add("real_expost_us", combine(raw["fedfunds"], D["us_cpi_yoy"][0], fisher), "US real rate, ex-post",
-            "% p.a.", "Monthly", "Computed from FRED FEDFUNDS and CPIAUCSL", "(1+FF)/(1+CPI y/y)−1",
+            "% per year", "Monthly", "Computed from FRED FEDFUNDS and CPIAUCSL", "(1+FF)/(1+CPI y/y)−1",
             ["fedfunds", "us_cpi"])
     # Equity
     if have("ibov", "ptax_d"):

@@ -49,9 +49,9 @@ RAW = {
                         unit="%", freq="Monthly", source="Federal Reserve Bank of Cleveland via FRED (EXPINF1YR)",
                         max_lag_days=75, range=(-2, 10)),
     # Rates
-    "selic": dict(kind="sgs", code=432, daily=True, label="Brazil Selic target rate (Copom)", unit="% p.a.", freq="Daily",
+    "selic": dict(kind="sgs", code=432, daily=True, label="Brazil Selic target rate (Copom)", unit="% per year", freq="Daily",
                   source="Banco Central do Brasil, SGS series 432", max_lag_days=7, range=(1, 30)),
-    "fedfunds": dict(kind="fred", code="FEDFUNDS", label="US effective federal funds rate", unit="% p.a.",
+    "fedfunds": dict(kind="fred", code="FEDFUNDS", label="US effective federal funds rate", unit="% per year",
                      freq="Monthly", source="Federal Reserve Board via FRED (FEDFUNDS)", max_lag_days=70, range=(0, 12)),
     # Activity
     "gdp_br_nom": dict(kind="sidra", table=1846, variable=585, extra="/c11255/90707",
