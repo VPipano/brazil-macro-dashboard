@@ -1,8 +1,8 @@
 {
- "validated_at": "2026-11-30T19:43:14+00:00",
- "data_generated_at": "2026-11-30T19:43:12+00:00",
+ "validated_at": "2026-11-30T20:21:26+00:00",
+ "data_generated_at": "2026-11-30T20:21:24+00:00",
  "summary": {
-  "pass": 86,
+  "pass": 79,
   "warn": 0,
   "fail": 0
  },
@@ -240,45 +240,45 @@
   },
   {
    "layer": 1,
-   "name": "gdp_br_yoy: fetched this run",
+   "name": "gdp_br_nom: fetched this run",
    "status": "pass",
    "detail": "fresh",
-   "series": "gdp_br_yoy"
+   "series": "gdp_br_nom"
   },
   {
    "layer": 1,
-   "name": "gdp_br_yoy: values in plausible range [-15, 20]",
+   "name": "gdp_br_nom: values in plausible range [100000, 10000000]",
    "status": "pass",
-   "detail": "min -10.1, max 12.4",
-   "series": "gdp_br_yoy"
+   "detail": "min 1.893e+05, max 3.426e+06",
+   "series": "gdp_br_nom"
   },
   {
    "layer": 1,
-   "name": "gdp_br_yoy: latest observation recent enough",
+   "name": "gdp_br_nom: latest observation recent enough",
    "status": "pass",
    "detail": "latest 2026-04-01 (243 days old; allowed 250)",
-   "series": "gdp_br_yoy"
+   "series": "gdp_br_nom"
   },
   {
    "layer": 1,
-   "name": "gdp_br_qoq: fetched this run",
+   "name": "gdp_br_real: fetched this run",
    "status": "pass",
    "detail": "fresh",
-   "series": "gdp_br_qoq"
+   "series": "gdp_br_real"
   },
   {
    "layer": 1,
-   "name": "gdp_br_qoq: values in plausible range [-15, 15]",
+   "name": "gdp_br_real: values in plausible range [50, 400]",
    "status": "pass",
-   "detail": "min -8.9, max 7.9",
-   "series": "gdp_br_qoq"
+   "detail": "min 99.41, max 198.2",
+   "series": "gdp_br_real"
   },
   {
    "layer": 1,
-   "name": "gdp_br_qoq: latest observation recent enough",
+   "name": "gdp_br_real: latest observation recent enough",
    "status": "pass",
    "detail": "latest 2026-04-01 (243 days old; allowed 250)",
-   "series": "gdp_br_qoq"
+   "series": "gdp_br_real"
   },
   {
    "layer": 1,
@@ -303,24 +303,24 @@
   },
   {
    "layer": 1,
-   "name": "ibcbr: fetched this run",
+   "name": "us_gdp_nom: fetched this run",
    "status": "pass",
    "detail": "fresh",
-   "series": "ibcbr"
+   "series": "us_gdp_nom"
   },
   {
    "layer": 1,
-   "name": "ibcbr: values in plausible range [50, 250]",
+   "name": "us_gdp_nom: values in plausible range [9000, 80000]",
    "status": "pass",
-   "detail": "min 67.2, max 118.1",
-   "series": "ibcbr"
+   "detail": "min 1e+04, max 3.306e+04",
+   "series": "us_gdp_nom"
   },
   {
    "layer": 1,
-   "name": "ibcbr: latest observation recent enough",
+   "name": "us_gdp_nom: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-09-01 (90 days old; allowed 110)",
-   "series": "ibcbr"
+   "detail": "latest 2026-07-01 (152 days old; allowed 250)",
+   "series": "us_gdp_nom"
   },
   {
    "layer": 1,
@@ -492,69 +492,6 @@
   },
   {
    "layer": 1,
-   "name": "mcap_gdp_br: fetched this run",
-   "status": "pass",
-   "detail": "fresh",
-   "series": "mcap_gdp_br"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_gdp_br: values in plausible range [5, 300]",
-   "status": "pass",
-   "detail": "min 24.87, max 98.04",
-   "series": "mcap_gdp_br"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_gdp_br: latest observation recent enough",
-   "status": "pass",
-   "detail": "latest 2025-12-01 (364 days old; allowed 900)",
-   "series": "mcap_gdp_br"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_gdp_us: fetched this run",
-   "status": "pass",
-   "detail": "fresh",
-   "series": "mcap_gdp_us"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_gdp_us: values in plausible range [30, 400]",
-   "status": "pass",
-   "detail": "min 78.47, max 224",
-   "series": "mcap_gdp_us"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_gdp_us: latest observation recent enough",
-   "status": "pass",
-   "detail": "latest 2025-12-01 (364 days old; allowed 900)",
-   "series": "mcap_gdp_us"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_usd_br: fetched this run",
-   "status": "pass",
-   "detail": "fresh",
-   "series": "mcap_usd_br"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_usd_br: values in plausible range [50, 5000]",
-   "status": "pass",
-   "detail": "min 126.8, max 1546",
-   "series": "mcap_usd_br"
-  },
-  {
-   "layer": 1,
-   "name": "mcap_usd_br: latest observation recent enough",
-   "status": "pass",
-   "detail": "latest 2025-12-01 (364 days old; allowed 900)",
-   "series": "mcap_usd_br"
-  },
-  {
-   "layer": 1,
    "name": "wb_ppp: fetched this run",
    "status": "pass",
    "detail": "fresh",
@@ -608,6 +545,20 @@
    "status": "pass",
    "detail": "2026-10-01: primary 337.476 vs alternative 337.476 (|diff| 0.000, tol 0.01)",
    "series": "us_cpi"
+  },
+  {
+   "layer": 2,
+   "name": "Brazil GDP in USD: own calculation vs World Bank (NY.GDP.MKTP.CD)",
+   "status": "pass",
+   "detail": "2025: ours 2,280 vs World Bank 2,280 USD bn (0.0% apart, tol 3.0%)",
+   "series": "gdp_br_usd"
+  },
+  {
+   "layer": 2,
+   "name": "US GDP in USD: own calculation vs World Bank (NY.GDP.MKTP.CD)",
+   "status": "pass",
+   "detail": "2025: ours 30,861 vs World Bank 30,770 USD bn (0.3% apart, tol 3.0%)",
+   "series": "gdp_us_usd"
   }
  ]
 }
