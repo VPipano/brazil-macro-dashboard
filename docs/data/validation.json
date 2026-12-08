@@ -1,9 +1,9 @@
 {
- "validated_at": "2026-12-04T23:59:07+00:00",
- "data_generated_at": "2026-12-04T23:59:06+00:00",
+ "validated_at": "2026-12-08T05:43:54+00:00",
+ "data_generated_at": "2026-12-08T05:43:51+00:00",
  "summary": {
-  "pass": 78,
-  "warn": 1,
+  "pass": 79,
+  "warn": 0,
   "fail": 0
  },
  "checks": [
@@ -25,7 +25,7 @@
    "layer": 1,
    "name": "ptax_d: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-04 (0 days old; allowed 7)",
+   "detail": "latest 2026-12-07 (1 days old; allowed 7)",
    "series": "ptax_d"
   },
   {
@@ -46,7 +46,7 @@
    "layer": 1,
    "name": "ptax_m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (33 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (37 days old; allowed 70)",
    "series": "ptax_m"
   },
   {
@@ -67,7 +67,7 @@
    "layer": 1,
    "name": "rer_bcb_usd: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-09-01 (94 days old; allowed 200)",
+   "detail": "latest 2026-09-01 (98 days old; allowed 200)",
    "series": "rer_bcb_usd"
   },
   {
@@ -88,7 +88,7 @@
    "layer": 1,
    "name": "reer_bcb: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-09-01 (94 days old; allowed 200)",
+   "detail": "latest 2026-09-01 (98 days old; allowed 200)",
    "series": "reer_bcb"
   },
   {
@@ -109,7 +109,7 @@
    "layer": 1,
    "name": "ipca_m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 70)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 70)",
    "series": "ipca_m"
   },
   {
@@ -130,7 +130,7 @@
    "layer": 1,
    "name": "ipca_12m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 70)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 70)",
    "series": "ipca_12m"
   },
   {
@@ -151,7 +151,7 @@
    "layer": 1,
    "name": "us_cpi: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 75)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 75)",
    "series": "us_cpi"
   },
   {
@@ -172,7 +172,7 @@
    "layer": 1,
    "name": "focus_ipca12m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-27 (7 days old; allowed 10)",
+   "detail": "latest 2026-12-04 (4 days old; allowed 10)",
    "series": "focus_ipca12m"
   },
   {
@@ -193,14 +193,14 @@
    "layer": 1,
    "name": "us_expinf1y: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (33 days old; allowed 75)",
+   "detail": "latest 2026-11-01 (37 days old; allowed 75)",
    "series": "us_expinf1y"
   },
   {
    "layer": 1,
    "name": "selic: fetched this run",
-   "status": "warn",
-   "detail": "using last good copy (SourceError: GET failed (HTTP 502): https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/)",
+   "status": "pass",
+   "detail": "fresh",
    "series": "selic"
   },
   {
@@ -214,7 +214,7 @@
    "layer": 1,
    "name": "selic: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-03 (1 days old; allowed 7)",
+   "detail": "latest 2026-12-08 (0 days old; allowed 7)",
    "series": "selic"
   },
   {
@@ -235,7 +235,7 @@
    "layer": 1,
    "name": "fedfunds: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (33 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (37 days old; allowed 70)",
    "series": "fedfunds"
   },
   {
@@ -256,7 +256,7 @@
    "layer": 1,
    "name": "gdp_br_nom: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (156 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (160 days old; allowed 250)",
    "series": "gdp_br_nom"
   },
   {
@@ -277,7 +277,7 @@
    "layer": 1,
    "name": "gdp_br_real: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (156 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (160 days old; allowed 250)",
    "series": "gdp_br_real"
   },
   {
@@ -298,7 +298,7 @@
    "layer": 1,
    "name": "us_gdp: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (156 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (160 days old; allowed 250)",
    "series": "us_gdp"
   },
   {
@@ -319,7 +319,7 @@
    "layer": 1,
    "name": "us_gdp_nom: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (156 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (160 days old; allowed 250)",
    "series": "us_gdp_nom"
   },
   {
@@ -340,7 +340,7 @@
    "layer": 1,
    "name": "unemp_br: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 100)",
    "series": "unemp_br"
   },
   {
@@ -361,7 +361,7 @@
    "layer": 1,
    "name": "unemp_us: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (33 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (37 days old; allowed 70)",
    "series": "unemp_us"
   },
   {
@@ -382,7 +382,7 @@
    "layer": 1,
    "name": "def_total: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 100)",
    "series": "def_total"
   },
   {
@@ -403,7 +403,7 @@
    "layer": 1,
    "name": "def_pf: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 100)",
    "series": "def_pf"
   },
   {
@@ -424,7 +424,7 @@
    "layer": 1,
    "name": "def_pj: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (64 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (68 days old; allowed 100)",
    "series": "def_pj"
   },
   {
@@ -445,7 +445,7 @@
    "layer": 1,
    "name": "us_delinq: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (156 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (160 days old; allowed 250)",
    "series": "us_delinq"
   },
   {
@@ -466,7 +466,7 @@
    "layer": 1,
    "name": "ibov: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-04 (0 days old; allowed 7)",
+   "detail": "latest 2026-12-07 (1 days old; allowed 7)",
    "series": "ibov"
   },
   {
@@ -480,14 +480,14 @@
    "layer": 1,
    "name": "sp500: values in plausible range [500, 20000]",
    "status": "pass",
-   "detail": "min 2205, max 7819",
+   "detail": "min 2237, max 7819",
    "series": "sp500"
   },
   {
    "layer": 1,
    "name": "sp500: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-03 (1 days old; allowed 7)",
+   "detail": "latest 2026-12-07 (1 days old; allowed 7)",
    "series": "sp500"
   },
   {
@@ -508,7 +508,7 @@
    "layer": 1,
    "name": "wb_ppp: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2025-07-01 (521 days old; allowed 1100)",
+   "detail": "latest 2025-07-01 (525 days old; allowed 1100)",
    "series": "wb_ppp"
   },
   {
