@@ -1,9 +1,9 @@
 {
- "validated_at": "2026-12-22T22:09:36+00:00",
- "data_generated_at": "2026-12-22T22:09:26+00:00",
+ "validated_at": "2026-12-23T21:59:28+00:00",
+ "data_generated_at": "2026-12-23T21:59:27+00:00",
  "summary": {
-  "pass": 79,
-  "warn": 0,
+  "pass": 75,
+  "warn": 4,
   "fail": 0
  },
  "checks": [
@@ -25,7 +25,7 @@
    "layer": 1,
    "name": "ptax_d: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-22 (0 days old; allowed 7)",
+   "detail": "latest 2026-12-23 (0 days old; allowed 7)",
    "series": "ptax_d"
   },
   {
@@ -46,7 +46,7 @@
    "layer": 1,
    "name": "ptax_m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (51 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (52 days old; allowed 70)",
    "series": "ptax_m"
   },
   {
@@ -67,7 +67,7 @@
    "layer": 1,
    "name": "rer_bcb_usd: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-09-01 (112 days old; allowed 200)",
+   "detail": "latest 2026-09-01 (113 days old; allowed 200)",
    "series": "rer_bcb_usd"
   },
   {
@@ -88,7 +88,7 @@
    "layer": 1,
    "name": "reer_bcb: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-09-01 (112 days old; allowed 200)",
+   "detail": "latest 2026-09-01 (113 days old; allowed 200)",
    "series": "reer_bcb"
   },
   {
@@ -109,7 +109,7 @@
    "layer": 1,
    "name": "ipca_m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (51 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (52 days old; allowed 70)",
    "series": "ipca_m"
   },
   {
@@ -130,7 +130,7 @@
    "layer": 1,
    "name": "ipca_12m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (51 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (52 days old; allowed 70)",
    "series": "ipca_12m"
   },
   {
@@ -151,7 +151,7 @@
    "layer": 1,
    "name": "us_cpi: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (51 days old; allowed 75)",
+   "detail": "latest 2026-11-01 (52 days old; allowed 75)",
    "series": "us_cpi"
   },
   {
@@ -172,7 +172,7 @@
    "layer": 1,
    "name": "focus_ipca12m: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-18 (4 days old; allowed 10)",
+   "detail": "latest 2026-12-18 (5 days old; allowed 10)",
    "series": "focus_ipca12m"
   },
   {
@@ -193,7 +193,7 @@
    "layer": 1,
    "name": "us_expinf1y: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-01 (21 days old; allowed 75)",
+   "detail": "latest 2026-12-01 (22 days old; allowed 75)",
    "series": "us_expinf1y"
   },
   {
@@ -214,7 +214,7 @@
    "layer": 1,
    "name": "selic: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-22 (0 days old; allowed 7)",
+   "detail": "latest 2026-12-23 (0 days old; allowed 7)",
    "series": "selic"
   },
   {
@@ -235,14 +235,14 @@
    "layer": 1,
    "name": "fedfunds: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (51 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (52 days old; allowed 70)",
    "series": "fedfunds"
   },
   {
    "layer": 1,
    "name": "gdp_br_nom: fetched this run",
-   "status": "pass",
-   "detail": "fresh",
+   "status": "warn",
+   "detail": "using last good copy (SourceError: GET failed (HTTP 403): https://apisidra.ibge.gov.br/values/t/1846/n1/all/v/585/p/all/c11255/90707)",
    "series": "gdp_br_nom"
   },
   {
@@ -256,14 +256,14 @@
    "layer": 1,
    "name": "gdp_br_nom: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (174 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (175 days old; allowed 250)",
    "series": "gdp_br_nom"
   },
   {
    "layer": 1,
    "name": "gdp_br_real: fetched this run",
-   "status": "pass",
-   "detail": "fresh",
+   "status": "warn",
+   "detail": "using last good copy (SourceError: GET failed (HTTP 403): https://apisidra.ibge.gov.br/values/t/1621/n1/all/v/584/p/all/c11255/90707)",
    "series": "gdp_br_real"
   },
   {
@@ -277,7 +277,7 @@
    "layer": 1,
    "name": "gdp_br_real: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (174 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (175 days old; allowed 250)",
    "series": "gdp_br_real"
   },
   {
@@ -291,14 +291,14 @@
    "layer": 1,
    "name": "us_gdp: values in plausible range [10000, 60000]",
    "status": "pass",
-   "detail": "min 1.388e+04, max 2.467e+04",
+   "detail": "min 1.388e+04, max 2.466e+04",
    "series": "us_gdp"
   },
   {
    "layer": 1,
    "name": "us_gdp: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (174 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (175 days old; allowed 250)",
    "series": "us_gdp"
   },
   {
@@ -312,21 +312,21 @@
    "layer": 1,
    "name": "us_gdp_nom: values in plausible range [9000, 80000]",
    "status": "pass",
-   "detail": "min 1e+04, max 3.306e+04",
+   "detail": "min 1e+04, max 3.307e+04",
    "series": "us_gdp_nom"
   },
   {
    "layer": 1,
    "name": "us_gdp_nom: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (174 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (175 days old; allowed 250)",
    "series": "us_gdp_nom"
   },
   {
    "layer": 1,
    "name": "unemp_br: fetched this run",
-   "status": "pass",
-   "detail": "fresh",
+   "status": "warn",
+   "detail": "using last good copy (SourceError: GET failed (HTTP 403): https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/all)",
    "series": "unemp_br"
   },
   {
@@ -340,7 +340,7 @@
    "layer": 1,
    "name": "unemp_br: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (82 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (83 days old; allowed 100)",
    "series": "unemp_br"
   },
   {
@@ -361,7 +361,7 @@
    "layer": 1,
    "name": "unemp_us: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-11-01 (51 days old; allowed 70)",
+   "detail": "latest 2026-11-01 (52 days old; allowed 70)",
    "series": "unemp_us"
   },
   {
@@ -382,7 +382,7 @@
    "layer": 1,
    "name": "def_total: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (82 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (83 days old; allowed 100)",
    "series": "def_total"
   },
   {
@@ -403,7 +403,7 @@
    "layer": 1,
    "name": "def_pf: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (82 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (83 days old; allowed 100)",
    "series": "def_pf"
   },
   {
@@ -424,7 +424,7 @@
    "layer": 1,
    "name": "def_pj: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (82 days old; allowed 100)",
+   "detail": "latest 2026-10-01 (83 days old; allowed 100)",
    "series": "def_pj"
   },
   {
@@ -445,7 +445,7 @@
    "layer": 1,
    "name": "us_delinq: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-07-01 (174 days old; allowed 250)",
+   "detail": "latest 2026-07-01 (175 days old; allowed 250)",
    "series": "us_delinq"
   },
   {
@@ -466,7 +466,7 @@
    "layer": 1,
    "name": "ibov: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-22 (0 days old; allowed 7)",
+   "detail": "latest 2026-12-23 (0 days old; allowed 7)",
    "series": "ibov"
   },
   {
@@ -487,7 +487,7 @@
    "layer": 1,
    "name": "sp500: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-21 (1 days old; allowed 7)",
+   "detail": "latest 2026-12-22 (1 days old; allowed 7)",
    "series": "sp500"
   },
   {
@@ -508,7 +508,7 @@
    "layer": 1,
    "name": "wb_ppp: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2025-07-01 (539 days old; allowed 1100)",
+   "detail": "latest 2025-07-01 (540 days old; allowed 1100)",
    "series": "wb_ppp"
   },
   {
@@ -535,8 +535,8 @@
   {
    "layer": 2,
    "name": "IPCA 12m: BCB SGS 13522 vs IBGE SIDRA table 1737",
-   "status": "pass",
-   "detail": "2026-11-01: primary 4.820 vs alternative 4.820 (|diff| 0.000, tol 0.02)",
+   "status": "warn",
+   "detail": "alternative route unavailable: GET failed (HTTP 403): https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2265/p/last%2024",
    "series": "ipca_12m"
   },
   {
