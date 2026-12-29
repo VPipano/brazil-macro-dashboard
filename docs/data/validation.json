@@ -1,6 +1,6 @@
 {
- "validated_at": "2026-12-29T01:10:26+00:00",
- "data_generated_at": "2026-12-29T01:10:24+00:00",
+ "validated_at": "2026-12-29T22:45:52+00:00",
+ "data_generated_at": "2026-12-29T22:45:48+00:00",
  "summary": {
   "pass": 79,
   "warn": 0,
@@ -25,7 +25,7 @@
    "layer": 1,
    "name": "ptax_d: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-28 (1 days old; allowed 7)",
+   "detail": "latest 2026-12-29 (0 days old; allowed 7)",
    "series": "ptax_d"
   },
   {
@@ -333,14 +333,14 @@
    "layer": 1,
    "name": "unemp_br: values in plausible range [3, 20]",
    "status": "pass",
-   "detail": "min 5.1, max 14.9",
+   "detail": "min 5, max 14.9",
    "series": "unemp_br"
   },
   {
    "layer": 1,
    "name": "unemp_br: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-10-01 (89 days old; allowed 100)",
+   "detail": "latest 2026-11-01 (58 days old; allowed 100)",
    "series": "unemp_br"
   },
   {
@@ -466,7 +466,7 @@
    "layer": 1,
    "name": "ibov: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-28 (1 days old; allowed 7)",
+   "detail": "latest 2026-12-29 (0 days old; allowed 7)",
    "series": "ibov"
   },
   {
@@ -487,7 +487,7 @@
    "layer": 1,
    "name": "sp500: latest observation recent enough",
    "status": "pass",
-   "detail": "latest 2026-12-24 (5 days old; allowed 7)",
+   "detail": "latest 2026-12-28 (1 days old; allowed 7)",
    "series": "sp500"
   },
   {
@@ -529,7 +529,7 @@
    "layer": 2,
    "name": "Unemployment: IBGE SIDRA vs BCB SGS 24369 mirror",
    "status": "pass",
-   "detail": "2026-10-01: primary 5.100 vs alternative 5.100 (|diff| 0.000, tol 0.05)",
+   "detail": "2026-11-01: primary 5.000 vs alternative 5.000 (|diff| 0.000, tol 0.05)",
    "series": "unemp_br"
   },
   {
